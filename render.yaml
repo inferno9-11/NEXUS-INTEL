@@ -1,3 +1,9 @@
+databases:
+  - name: nexus-intel-db
+    plan: free
+    databaseName: nexus_intel
+    user: nexus_intel_user
+
 services:
   - type: web
     name: nexus-intel-agent
@@ -14,7 +20,9 @@ services:
       - key: AGENT_LLM_MODEL
         value: "gemini-2.5-flash"
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: nexus-intel-db
+          property: connectionString
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENAI_API_KEY
